@@ -17,17 +17,15 @@ def serialize(b: dict) -> dict:
 
 @router.get("")
 async def list_businesses():
-    """Public — powers the top business switcher bar. VITTA (the site
-    itself) is not stored here; this lists the OTHER linked businesses."""
+    """Public - powers the top business switcher bar."""
     cursor = businesses_collection.find().sort("order", 1)
     return [serialize(b) async for b in cursor]
 
 
 @router.get("/primary")
 async def get_primary_business():
-    """Public — whichever business (if any) is currently set as primary,
-    used to override the site's displayed name/logo. Returns null if VITTA
-    itself is primary (the default)."""
+    """Public - the business currently set as primary (overrides the site
+    name/logo text), or null if the default site name is in use."""
     b = await businesses_collection.find_one({"is_primary": True})
     return serialize(b) if b else None
 
@@ -54,9 +52,8 @@ async def update_business(business_id: str, payload: BusinessUpdate, owner: dict
 
 @router.post("/{business_id}/set-primary")
 async def set_primary_business(business_id: str, owner: dict = Depends(require_owner)):
-    """Owner-only — marks one business as primary (site displays its name/
-    logo instead of VITTA's) and clears the flag on every other one,
-    including allowing 'unset' by passing business_id='vitta'."""
+    """Owner-only. Pass business_id='vitta' to clear the primary flag and
+    return to the default site name."""
     await businesses_collection.update_many({}, {"$set": {"is_primary": False}})
     if business_id != "vitta":
         result = await businesses_collection.update_one(

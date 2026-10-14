@@ -57,7 +57,7 @@ async def submit_lead(payload: LeadCreate):
 
     send_email(
         notify_email,
-        f"New VITTA inquiry from {payload.name}",
+        f"New Universe Consultancy inquiry from {payload.name}",
         f"Name: {payload.name}\nEmail: {payload.email or '-'}\nPhone: {payload.phone}\n"
         f"Interested in: {payload.service_interest or '-'}\n\nMessage:\n{payload.message or '-'}",
     )
@@ -65,11 +65,11 @@ async def submit_lead(payload: LeadCreate):
     if payload.email:
         send_email(
             payload.email,
-            "We've received your inquiry — VITTA",
-            f"Hi {payload.name},\n\nThank you for reaching out to VITTA"
+            "We've received your inquiry — Universe Consultancy",
+            f"Hi {payload.name},\n\nThank you for reaching out to Universe Consultancy"
             f"{f' about {payload.service_interest}' if payload.service_interest else ''}. "
             f"We've received your inquiry and one of our advisors will be in touch shortly.\n\n"
-            f"Your message:\n{payload.message or '(no message provided)'}\n\n— VITTA",
+            f"Your message:\n{payload.message or '(no message provided)'}\n\n— Universe Consultancy",
         )
 
     return {"message": "Thank you — we'll be in touch shortly.", "id": str(result.inserted_id)}

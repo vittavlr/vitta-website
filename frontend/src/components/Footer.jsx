@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { api } from '../api';
 import ReviewModal from './ReviewModal';
 
-export default function Footer() {
+export default function Footer({ siteName = 'Universe Consultancy' }) {
   const [contact, setContact] = useState({ phone: null, email: null });
   const [showReview, setShowReview] = useState(false);
 
@@ -16,10 +16,10 @@ export default function Footer() {
       <div className="max-w-6xl mx-auto px-6 py-10 grid md:grid-cols-3 gap-8">
         <div>
           <div className="font-serif text-2xl">
-            V<span className="text-gold">I</span>TTA
+            {siteName.split(' ')[0]} <span className="text-gold">{siteName.split(' ').slice(1).join(' ')}</span>
           </div>
           <div className="text-[10px] tracking-[0.25em] text-bronze/50 uppercase mb-4">
-            Builders &amp; Consultancy Management
+            Trusted Advisory
           </div>
           <p className="text-sm text-bronze/70 max-w-xs mb-5">
             One-stop solution for real estate, finance, insurance, mutual funds, legal counsel and
@@ -57,7 +57,7 @@ export default function Footer() {
           </div>
           <div className="rounded-xl overflow-hidden border border-bronze/10 h-24 w-full">
             <iframe
-              title="VITTA office location"
+              title="Universe Consultancy office location"
               src="https://www.google.com/maps?q=12.860966,79.132826&output=embed"
               width="100%"
               height="100%"
@@ -76,7 +76,7 @@ export default function Footer() {
       </div>
 
       <div className="text-center text-xs text-bronze/50 pb-4">
-        © {new Date().getFullYear()} VITTA. All rights reserved.
+        © {new Date().getFullYear()} Universe Consultancy. All rights reserved.
       </div>
 
       {showReview && <ReviewModal onClose={() => setShowReview(false)} />}

@@ -12,7 +12,7 @@ export default function WhatsAppButton() {
   if (!phone) return null;
 
   const digits = phone.replace(/\D/g, '');
-  const waLink = `https://wa.me/${digits}?text=${encodeURIComponent('Hi VITTA, I have a question.')}`;
+  const waLink = `https://wa.me/${digits}?text=${encodeURIComponent('Hi Universe Consultancy, I have a question.')}`;
 
   return (
     <motion.a

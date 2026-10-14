@@ -5,9 +5,10 @@ import { api } from '../api';
 import { useAuth } from '../context/AuthContext';
 import CredentialSettings from '../components/CredentialSettings';
 import ProfileEditor from '../components/ProfileEditor';
+import BusinessesPanel from '../components/BusinessesPanel';
 import AdminDashboardBody from './AdminDashboardBody';
 
-const TABS = ['Overview', 'Leads', 'Services', 'Properties', 'Testimonials', 'Announcements', 'Team', 'Activity', 'Settings'];
+const TABS = ['Overview', 'Leads', 'Services', 'Properties', 'Testimonials', 'Announcements', 'Businesses', 'Team', 'Activity', 'Settings'];
 
 export default function OwnerDashboard() {
   const { user, logout } = useAuth();
@@ -48,6 +49,7 @@ export default function OwnerDashboard() {
 
       {tab === 'Overview' && <Overview />}
       {tab === 'Team' && <TeamPanel />}
+      {tab === 'Businesses' && <BusinessesPanel />}
       {tab === 'Activity' && <ActivityPanel />}
       {tab === 'Settings' && (
         <>

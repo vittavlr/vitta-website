@@ -9,7 +9,7 @@ const VALUES = [
 ];
 
 export default function About() {
-  usePageMeta('About Us', 'VITTA brings real estate, finance, insurance, mutual funds, legal counsel and college admissions guidance under one trusted advisor.');
+  usePageMeta('About Us', 'Universe Consultancy brings real estate, finance, insurance, mutual funds, legal counsel and college admissions guidance under one trusted advisor.');
   return (
     <div className="section">
       <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="eyebrow mb-3">
@@ -28,7 +28,7 @@ export default function About() {
         transition={{ delay: 0.15 }}
         className="max-w-2xl text-bronze/80 leading-relaxed mb-6"
       >
-        VITTA was founded on a simple idea: the biggest decisions in life — where to live, how to
+        Universe Consultancy was founded on a simple idea: the biggest decisions in life — where to live, how to
         invest, how to protect your family, where your children study — deserve one trusted advisor
         rather than a dozen disconnected ones. We bring real estate, finance, insurance, mutual
         funds, legal counsel, and college admissions guidance under a single roof.

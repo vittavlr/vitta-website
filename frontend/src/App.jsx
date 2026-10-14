@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Routes, Route, useLocation, Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import Navbar from './components/Navbar';
@@ -6,6 +6,7 @@ import Footer from './components/Footer';
 import ProtectedRoute from './components/ProtectedRoute';
 import WhatsAppButton from './components/WhatsAppButton';
 import ChatBot from './components/ChatBot';
+import BusinessSwitcher from './components/BusinessSwitcher';
 import MobileEnquireBar from './components/MobileEnquireBar';
 import logo from './assets/logo.png';
 import { api } from './api';
@@ -28,9 +29,14 @@ const pageVariants = {
 };
 
 function PublicLayout({ children }) {
+  const [siteName, setSiteName] = useState('Universe Consultancy');
+  useEffect(() => {
+    api.getPrimaryBusiness().then((b) => { if (b && b.name) setSiteName(b.name); }).catch(() => {});
+  }, []);
   return (
     <>
-      <Navbar />
+      <BusinessSwitcher siteName={siteName} />
+      <Navbar siteName={siteName} />
       <motion.main
         variants={pageVariants}
         initial="initial"
@@ -41,7 +47,7 @@ function PublicLayout({ children }) {
       >
         {children}
       </motion.main>
-      <Footer />
+      <Footer siteName={siteName} />
       <WhatsAppButton />
       <ChatBot />
       <MobileEnquireBar />
@@ -56,7 +62,7 @@ function NotFound() {
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         src={logo}
-        alt="VITTA"
+        alt="Universe Consultancy"
         className="h-16 w-16 mx-auto mb-6 opacity-70"
       />
       <h1 className="font-serif text-4xl mb-3">Page not found</h1>

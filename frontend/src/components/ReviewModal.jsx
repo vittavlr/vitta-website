@@ -67,7 +67,7 @@ export default function ReviewModal({ onClose }) {
               />
               <textarea
                 required
-                placeholder="Share your experience with VITTA"
+                placeholder="Share your experience with Universe Consultancy"
                 rows={4}
                 value={form.quote}
                 onChange={(e) => setForm({ ...form, quote: e.target.value })}

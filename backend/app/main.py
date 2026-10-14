@@ -8,7 +8,7 @@ from app.config import settings
 from app.database import services_collection, users_collection
 from app.routers import analytics, announcements, auth, businesses, leads, properties, services, testimonials
 
-app = FastAPI(title="VITTA API")
+app = FastAPI(title="Universe Consultancy API")
 
 app.add_middleware(
     CORSMiddleware,

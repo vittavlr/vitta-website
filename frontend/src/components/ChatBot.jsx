@@ -28,7 +28,7 @@ function buildReply(text, { services, contact }) {
     return { text: 'Our office is in Vellore, Tamil Nadu. Full details and a map are on our Contact page.', link: '/contact', linkLabel: 'Contact page' };
   }
   if (/hi|hello|hey/.test(q)) {
-    return { text: "Hello! I'm the VITTA assistant. Ask me about our services, listings, or how to reach us." };
+    return { text: "Hello! I'm the Universe Consultancy assistant. Ask me about our services, listings, or how to reach us." };
   }
   if (/thank/.test(q)) {
     return { text: "You're welcome! Anything else I can help with?" };
@@ -47,7 +47,7 @@ function buildReply(text, { services, contact }) {
 export default function ChatBot() {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState([
-    { from: 'bot', text: "Hi! I'm the VITTA assistant. Ask me about our services, listings, or how to reach us." },
+    { from: 'bot', text: "Hi! I'm the Universe Consultancy assistant. Ask me about our services, listings, or how to reach us." },
   ]);
   const [input, setInput] = useState('');
   const [speakEnabled, setSpeakEnabled] = useState(false);
@@ -119,7 +119,7 @@ export default function ChatBot() {
         whileHover={{ scale: 1.08 }}
         onClick={() => setOpen(!open)}
         className="fixed bottom-24 md:bottom-6 left-6 z-40 w-14 h-14 rounded-full bg-gradient-to-b from-goldlight to-gold shadow-lg flex items-center justify-center text-white text-2xl overflow-hidden"
-        aria-label="Chat with VITTA assistant"
+        aria-label="Chat with Universe Consultancy assistant"
       >
         {open ? '✕' : (
           <span className="w-full h-full flex items-center justify-center bg-fawn/15 rounded-full">🤖</span>
@@ -138,7 +138,7 @@ export default function ChatBot() {
               <div className="flex items-center gap-2">
                 <span className="text-2xl">🤖</span>
                 <div>
-                  <p className="font-serif text-lg leading-none">VITTA Assistant</p>
+                  <p className="font-serif text-lg leading-none">Universe Consultancy Assistant</p>
                   <p className="text-xs text-bronze/50">Ask me anything</p>
                 </div>
               </div>

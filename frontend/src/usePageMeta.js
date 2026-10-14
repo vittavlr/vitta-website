@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const SITE_NAME = 'VITTA';
+const SITE_NAME = 'Universe Consultancy';
 
 function setMeta(name, content, attr = 'name') {
   if (!content) return;

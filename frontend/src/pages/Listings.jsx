@@ -83,7 +83,7 @@ export default function Listings() {
         Curated homes &amp; investments.
       </motion.h1>
       <p className="text-bronze/70 max-w-2xl mb-16">
-        Every listing on VITTA is personally verified — title, encumbrance, valuation and access.
+        Every listing on Universe Consultancy is personally verified — title, encumbrance, valuation and access.
         When you're ready, we walk it with you.
       </p>
 
@@ -160,10 +160,10 @@ export default function Listings() {
             >
               {/* Print-only letterhead: header, watermark, footer — hidden on screen */}
               <div className="hidden print:flex print-letterhead-header items-center gap-3 pb-3 mb-4 border-b-2 border-bronze/30">
-                <img src={logo} alt="VITTA" className="h-10 w-10 object-contain" />
+                <img src={logo} alt="Universe Consultancy" className="h-10 w-10 object-contain" />
                 <div>
-                  <p className="font-serif text-lg leading-tight">VITTA</p>
-                  <p className="text-[10px] tracking-widest uppercase text-bronze/60">Builders &amp; Consultancy</p>
+                  <p className="font-serif text-lg leading-tight">Universe Consultancy</p>
+                  <p className="text-[10px] tracking-widest uppercase text-bronze/60">Trusted Advisory</p>
                 </div>
                 <div className="ml-auto text-right text-[10px] text-bronze/60 leading-tight">
                   {contact.phone && <p>{contact.phone}</p>}
@@ -293,7 +293,7 @@ export default function Listings() {
                 </div>
 
                 <div className="hidden print:block print-letterhead-footer mt-6 pt-3 border-t border-bronze/30 text-[10px] text-bronze/60 text-center">
-                  VITTA Builders &amp; Consultancy — {contact.phone || ''} {contact.phone && contact.email && '·'} {contact.email || ''} — Vellore, Tamil Nadu, India
+                  Universe Consultancy — {contact.phone || ''} {contact.phone && contact.email && '·'} {contact.email || ''} — Vellore, Tamil Nadu, India
                 </div>
               </div>
             </motion.div>

@@ -223,7 +223,7 @@ async def request_otp(payload: RequestOtpRequest, user: dict = Depends(get_curre
 
     sent = send_email(
         user["email"],
-        "Your VITTA verification code",
+        "Your Universe Consultancy verification code",
         f"Your verification code is {code}. It expires in {OTP_EXPIRE_MINUTES} minutes. "
         f"If you did not request this, please ignore this email.",
     )

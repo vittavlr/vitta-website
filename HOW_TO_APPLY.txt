@@ -1,0 +1,66 @@
+BUSINESS SWITCHER + RENAME TO "UNIVERSE CONSULTANCY"
+=====================================================
+25 files - backend AND frontend. Overwrite at the same paths, push, and wait
+for BOTH Render and the GitHub Action to finish.
+
+!! IMPORTANT - READ FIRST !!
+These files were built from the project zip you uploaded. Several of them
+(Home.jsx, Navbar.jsx, App.jsx, Listings.jsx, ServiceCard etc.) were ALSO
+changed by the separate zips delivered earlier (hero rotation, nav icons,
+testimonial carousel, mobile bar, lightbox, dark mode...). If you already
+applied those to your live project, overwriting with these files will
+UNDO them. If so, tell me and re-upload your CURRENT project zip - I will
+merge everything properly.
+
+WHAT CHANGED
+------------
+1. RENAME: every visible "VITTA" is now "Universe Consultancy" (navbar,
+   footer, page titles, chatbot, emails, print letterhead, 404 page, login).
+   The small subtitle under the name is now "Trusted Advisory" (placeholder -
+   tell me if you want different wording). The secret admin URL
+   /vitta-private is intentionally unchanged so your bookmarks keep working.
+
+2. TOP BAR: a slim dark bar above the navbar listing your businesses. The
+   first pill is the site itself. Click another business -> if it has a link
+   it opens in a new tab (small "i" shows its About card); if no link yet it
+   shows an About card (description + services) with "Website coming soon".
+   The bar only appears once at least one business has been added.
+
+3. ADMIN: Owner dashboard -> new "Businesses" tab. Add name, tagline, about
+   text, services (one per line), website link (leave blank until ready),
+   logo. Each can be edited/deleted. "Set as primary" changes the name shown
+   in the navbar and footer to that business; "Use default site name"
+   reverts to Universe Consultancy.
+
+WHAT YOU MUST DO YOURSELF
+-------------------------
+a) Render -> Environment -> change SMTP_FROM_NAME to: Universe Consultancy
+   (otherwise emails still show the old sender name).
+b) The logo PICTURE still says VITTA - that is an image, not text. Replace
+   frontend/src/assets/logo.png (and frontend/public/logo.png) with your new
+   logo, same filenames.
+c) In the Businesses tab, add ONLY the OTHER businesses (Sri Amman Sugar and
+   Rice Mandi, Sri Venkateshwara Gas Agency, and VITTA if you want it as a
+   separate entry). Do NOT add Universe Consultancy - it is already the first
+   pill automatically.
+
+KNOWN LIMIT
+-----------
+Setting a primary business changes the navbar/footer name, but the browser
+tab title stays "Universe Consultancy".
+
+PUSH
+----
+  cd C:\Users\yashw\Downloads\vitta-website
+  git add .
+  git commit -m "Rename to Universe Consultancy, add multi-business top bar and admin tab"
+  git push
+
+TEST
+----
+ 1. Visit /api/businesses on your Render URL -> should show []
+ 2. Owner dashboard -> Businesses -> add a business with NO link
+ 3. Public site -> dark bar appears on top -> click it -> About card with
+    "Website coming soon"
+ 4. Edit it, add a link -> click again -> opens that link in a new tab
+ 5. Set as primary -> navbar/footer name changes -> "Use default site name"

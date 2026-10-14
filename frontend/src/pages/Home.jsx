@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import ThemedIllustration from '../components/ThemedIllustration';
 import FAQAccordion from '../components/FAQAccordion';
@@ -32,13 +32,6 @@ export default function Home() {
   const [propertyCount, setPropertyCount] = useState(0);
   const [featuredProperties, setFeaturedProperties] = useState([]);
   const [recent, setRecent] = useState([]);
-  const [testimonialIndex, setTestimonialIndex] = useState(0);
-
-  useEffect(() => {
-    if (testimonials.length < 2) return;
-    const t = setInterval(() => setTestimonialIndex((i) => (i + 1) % testimonials.length), 5000);
-    return () => clearInterval(t);
-  }, [testimonials.length]);
 
   useEffect(() => {
     setRecent(getRecentlyViewed());
@@ -155,9 +148,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Why VITTA */}
+      {/* Why Universe Consultancy */}
       <section className="section">
-        <p className="eyebrow mb-3 text-center">Why VITTA</p>
+        <p className="eyebrow mb-3 text-center">Why Universe Consultancy</p>
         <h2 className="font-serif text-3xl md:text-4xl text-center mb-12">More than an advisor.</h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {[
@@ -237,7 +230,7 @@ export default function Home() {
 
       {/* About */}
       <section className="section">
-        <p className="eyebrow mb-3">About VITTA</p>
+        <p className="eyebrow mb-3">About Universe Consultancy</p>
         <h2 className="font-serif text-3xl md:text-4xl max-w-2xl mb-8">
           Guided decisions, built on trust.
         </h2>
@@ -247,7 +240,7 @@ export default function Home() {
           viewport={{ once: true }}
           className="max-w-2xl text-bronze/80 leading-relaxed mb-6"
         >
-          VITTA was founded on a simple idea: the biggest decisions in life — where to live, how to
+          Universe Consultancy was founded on a simple idea: the biggest decisions in life — where to live, how to
           invest, how to protect your family, where your children study — deserve one trusted advisor
           rather than a dozen disconnected ones. We bring real estate, finance, insurance, mutual
           funds, legal counsel, and college admissions guidance under a single roof.
@@ -289,57 +282,24 @@ export default function Home() {
         <section className="section">
           <p className="eyebrow mb-3 text-center">What Clients Say</p>
           <h2 className="font-serif text-3xl md:text-4xl text-center mb-12">Trusted by families across Vellore.</h2>
-          <div className="max-w-xl mx-auto relative">
-            <AnimatePresence mode="wait">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {testimonials.map((t, i) => (
               <motion.div
-                key={testimonialIndex}
-                initial={{ opacity: 0, x: 30 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -30 }}
-                transition={{ duration: 0.4 }}
-                className="card glow-hover text-center"
+                key={t.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="card glow-hover"
               >
-                {testimonials[testimonialIndex].rating && (
-                  <div className="text-gold mb-3">
-                    {'★'.repeat(testimonials[testimonialIndex].rating)}{'☆'.repeat(5 - testimonials[testimonialIndex].rating)}
-                  </div>
+                {t.rating && (
+                  <div className="text-gold mb-3">{'★'.repeat(t.rating)}{'☆'.repeat(5 - t.rating)}</div>
                 )}
-                <p className="text-bronze/80 italic mb-4">"{testimonials[testimonialIndex].quote}"</p>
-                <p className="text-sm font-semibold">{testimonials[testimonialIndex].name}</p>
-                {testimonials[testimonialIndex].role && (
-                  <p className="text-xs text-bronze/50">{testimonials[testimonialIndex].role}</p>
-                )}
+                <p className="text-bronze/80 italic mb-4">"{t.quote}"</p>
+                <p className="text-sm font-semibold">{t.name}</p>
+                {t.role && <p className="text-xs text-bronze/50">{t.role}</p>}
               </motion.div>
-            </AnimatePresence>
-
-            {testimonials.length > 1 && (
-              <>
-                <button
-                  onClick={() => setTestimonialIndex((i) => (i - 1 + testimonials.length) % testimonials.length)}
-                  className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 md:-translate-x-10 w-9 h-9 rounded-full bg-fawn/60 hover:bg-fawn text-bronze flex items-center justify-center"
-                  aria-label="Previous testimonial"
-                >
-                  ‹
-                </button>
-                <button
-                  onClick={() => setTestimonialIndex((i) => (i + 1) % testimonials.length)}
-                  className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 md:translate-x-10 w-9 h-9 rounded-full bg-fawn/60 hover:bg-fawn text-bronze flex items-center justify-center"
-                  aria-label="Next testimonial"
-                >
-                  ›
-                </button>
-                <div className="flex justify-center gap-2 mt-6">
-                  {testimonials.map((_, i) => (
-                    <button
-                      key={i}
-                      onClick={() => setTestimonialIndex(i)}
-                      className={`w-2 h-2 rounded-full ${i === testimonialIndex ? 'bg-gold' : 'bg-bronze/20'}`}
-                      aria-label={`Go to testimonial ${i + 1}`}
-                    />
-                  ))}
-                </div>
-              </>
-            )}
+            ))}
           </div>
         </section>
       )}

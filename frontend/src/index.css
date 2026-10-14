@@ -95,3 +95,6 @@ h1, h2, h3, h4, .font-display {
     margin: 1.5cm;
   }
 }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }

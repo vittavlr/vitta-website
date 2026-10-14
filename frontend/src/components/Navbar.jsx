@@ -5,7 +5,7 @@ import logo from '../assets/logo.png';
 import { useLang } from '../context/LangContext';
 import DarkModeToggle from './DarkModeToggle';
 
-export default function Navbar() {
+export default function Navbar({ siteName = 'Universe Consultancy' }) {
   const [open, setOpen] = useState(false);
   const { t, lang, toggle } = useLang();
 
@@ -20,13 +20,13 @@ export default function Navbar() {
     <header className="sticky top-0 z-40 bg-linen/95 backdrop-blur border-b border-bronze/10">
       <div className="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-3">
-          <img src={logo} alt="VITTA" className="h-10 w-10 object-contain" />
+          <img src={logo} alt="Universe Consultancy" className="h-10 w-10 object-contain" />
           <div className="leading-tight">
             <div className="font-serif text-xl tracking-wide">
-              V<span className="text-gold">I</span>TTA
+              {siteName.split(' ')[0]} <span className="text-gold">{siteName.split(' ').slice(1).join(' ')}</span>
             </div>
             <div className="text-[10px] tracking-[0.25em] text-bronze/50 uppercase">
-              Builders &amp; Consultancy
+              Trusted Advisory
             </div>
           </div>
         </Link>
